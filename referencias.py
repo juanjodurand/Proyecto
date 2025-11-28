@@ -1,7 +1,8 @@
-import streamlit as st
+import streamlit as st 
 
-st.title("Referencias")
-st.write("""
--Gabubu(2019)
--Gabubu(2019)
-""")
+st.title("referencias consultadas")
+
+st.write(""" 
+- GABUBUBUBUBUBUBUBUGABUBUBUBBUGABUBUBUBUBGABUBUBUB
+- PUCHARDO 2006        
+- formato apa""")
