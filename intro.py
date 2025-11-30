@@ -1,6 +1,6 @@
 import streamlit as st 
 
-st.title("Crisis de Movilidad en la CDMX")
+st.title("Seguridad en las calles: Choques en la Ciudad de México")
 
 st.write("""
 
@@ -47,5 +47,6 @@ c3, c4 = st.columns ([0.3, 0.7])
 c3. write("""In hac habitasse platea discmst. Nulla""")
 c4.image("Imagenes/pexels-freestockpro-1031698.jpg")
 c4.caption("https://www.pexels.com/es-es/foto/foto-aerea-de-vehiculos-en-la-ciudad-1031698/")
+
 
 
