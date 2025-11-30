@@ -2,7 +2,7 @@ from datetime import date
 import pandas as pd 
 import streamlit as st 
 
-st.title("Instrumento de medición")
+st.title("Formulario para el usuario")
 
 formulario=st.form("formulario")
 
@@ -14,34 +14,17 @@ nombre=formulario.text_input(
     label="Nombre",
     placeholder="ESCRIBA AQUI...",)
 
+
+
+
 edad = formulario.number_input(
     label="Edad",
     min_value=0,
     max_value=130,
     value=18)
-
-confianza= formulario.slider(
-    label="Nivel de Confianza",
-    min_value=1,
-    max_value=10,
-    value=5
-)
-
-
-
-redes=[
-    "TikTok",
-    "X",
-    "Instagram",
-    "Facebook",
-]
-#Botones tipo radio (solo puede selecionar una )
-red_social=formulario.radio(
-    label="Red social donde vio el deepfake",
-    options=redes,
-    index=3) #esto hace que haya una opcion predeterminada en este caso insta
-    
-
+if 15 < edad < 18:
+    mensaje = "Cumples el rango de edad para poder solicitar un permiso de conducir"
+    formulario.write("mensaje")
 
 #Botones checkbox (escoger varios)
 delegaciones = [
@@ -64,21 +47,46 @@ delegaciones = [
 ]
 
 delegaciones=formulario.selectbox(
-    label="Delegaciones",
+    label="¿En qué delegación de la CDMX resides?",
     options=delegaciones,
     index=0)
 
+confianza= formulario.slider(
+    label="¿Qué tanto utilizas algún medio de transporte durante la semana?",
+    min_value=0,
+    max_value=7,
+    value=5
+)
 
 
-formulario.write("Razones de desempleo")
 
-vacantes=formulario.checkbox("No hay vacantes")
-escolaridad=formulario.checkbox("Nivel de estudios")
-experiencia=formulario.checkbox("Falta de experiencia")
-discriminación=formulario.checkbox("Discriminación")
+redes=[
+    "Sedan",
+    "SUV",
+    "Motocicleta",
+    "Bicicleta",
+    "Transporte Publico / Peaton",
+]
+#Botones tipo radio (solo puede selecionar una )
+red_social=formulario.radio(
+    label="¿En qué medio de transporte sueles viajar?",
+    options=redes,
+    index=3) #esto hace que haya una opcion predeterminada en este caso insta
+    
+
+accidentes=formulario.toggle("¿Tu vehiculo cuenta con seguro?")
+
+
+formulario.write("Selecciona las casillas que cumplan con tu caso")
+
+vacantes=formulario.checkbox("He usado el celular mientras manejo")
+escolaridad=formulario.checkbox("Tengo conocidos que han sufrido de choques por imprudencias")
+experiencia=formulario.checkbox("He manejado alcoholizado")
+discriminación=formulario.checkbox("Me he saltado el alto de un semaforo")
+choque=formulario.checkbox("He tenido un accidente vial")
 
 fecha=formulario.date_input(
-    label="Fecha en la que ocurrio el incidente",
+    label="Fecha en la que ocurrio el accidente vial",
     min_value="1990-01-01",
     max_value="2030-12-31",
     value=date.today()
@@ -96,10 +104,12 @@ if guardar:
     "Nivel de confianza":confianza,
     "Red Social":red_social,
     "Delegaciónes":delegaciones,
+    "Seguro":accidentes,
     "Vacantes":vacantes,
     "Escolaridad":escolaridad,
     "Experiencia":experiencia,
     "Discriminación":discriminación,
+    "Choque":choque,
     "Fecha de Incidentes":fecha,
     "Compartir Datos":datos
     }])
