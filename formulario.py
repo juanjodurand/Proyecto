@@ -120,3 +120,10 @@ if guardar:
                      index=False)
 
     formulario.success("¡Registro Guardado!")
+
+
+if guardar:
+    if 15 < edad < 18:
+        mensaje = """Cumples el rango de edad para poder solicitar un permiso de conducir 
+        [Permiso de Menor de edad](https://semovi.cdmx.gob.mx/tramites-y-servicios/vehiculos-particulares/permiso-para-conducir-para-menores)"""
+        st.warning(mensaje)
