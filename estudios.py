@@ -10,20 +10,19 @@ def cargar_datos_excel(nombre):
     df = pd.read_excel(nombre)
     return df
 
-trabajadores_df= cargar_datos_csv("Datos/sara_tabla.csv")
+datos= cargar_datos_csv("Datos/semovi.csv")
+
+st.write(datos.columns)
 
 st.title("Estudios consultados")
 
-st.dataframe(trabajadores_df)
+st.dataframe(datos)
 st.caption("Tomada de ...")
 
-st.bar_chart(trabajadores_df, x="Precio (P, $/sudadera)", y="Cantidad demandada (Q, sudaderas/semana)")
+st.bar_chart(datos, x="AÑOS", y="REPORTES")
 
-st.scatter_chart(trabajadores_df, x="Precio (P, $/sudadera)", y="Cantidad demandada (Q, sudaderas/semana)")
+st.bar_chart(datos,x="AÑOS", y="AFECTADOS")
 
-st.line_chart(trabajadores_df, x="Precio (P, $/sudadera)", y="Cantidad demandada (Q, sudaderas/semana)")
+st.bar_chart(datos,x="AÑOS", y="LESIONADOS")
 
-c1,c2,c3= st.columns(3)
-c1.metric("aprobados",30, "6%")
-c2.metric("arriba 90","10 alumnas", "-3%")
-c3.metric("Promedio",85,2)
+st.bar_chart(datos,x="AÑOS", y="FALLECIDOS")
