@@ -13,9 +13,9 @@ ruta_geojson = os.path.join(PROYECTO_DIR, "datos", "limite-de-las-alcaldas.json"
 gdf = gpd.read_file(ruta_geojson)
 
 incidentes_por_alcaldia = {
-    "Álvaro Obregón": 31 + 18 + 17 + 25,
+    "Álvaro Obregón": 91,
     "Gustavo A. Madero": 22,
-    "Benito Juárez": 17 + 15,
+    "Benito Juárez": 32,
     "Miguel Hidalgo": 17,
     "Azcapotzalco": 18,
     "Coyoacán": 15,
@@ -56,5 +56,6 @@ r = pdk.Deck(
 )
 
 st.pydeck_chart(r)
+
 
 
